@@ -1,21 +1,20 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# COP Italy app-specific R8 rules.
+# Capacitor's consumer rules already preserve @CapacitorPlugin classes,
+# @PluginMethod bridge methods, Cordova plugins, and plugin discovery classes.
+# Do not add blanket package-wide keep rules here.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Preserve metadata used by Capacitor plugin discovery, JavaScript bridge
+# methods, Gson/Stripe serialization, and Sentry.
+-keepattributes AnnotationDefault,Exceptions,InnerClasses,EnclosingMethod,Signature,SourceFile,LineNumberTable
+-keepattributes RuntimeVisibleAnnotations,RuntimeInvisibleAnnotations,RuntimeVisibleParameterAnnotations,RuntimeInvisibleParameterAnnotations
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# Retain only members explicitly addressed by Android WebView's reflective JS
+# bridge contract. Capacitor's @PluginMethod rules come from its consumer file.
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Keep source locations and renamed source file metadata for Sentry/native
+# crash symbolication. AGP/R8 writes the mapping to:
+# android/app/build/outputs/mapping/release/mapping.txt
+-renamesourcefileattribute SourceFile

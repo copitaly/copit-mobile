@@ -160,6 +160,31 @@ After a successful build, the Play upload bundle is here:
 android\app\build\outputs\bundle\release\app-release.aab
 ```
 
+R8 also writes the native obfuscation mapping to
+`android\app\build\outputs\mapping\release\mapping.txt`. Keep that file with
+the exact bundle/version code and upload it to Sentry for the matching release
+using the project's approved Sentry CI credentials (for example,
+`sentry-cli upload-proguard`). Google Play receives mapping information with
+the uploaded App Bundle; do not discard the local copy before the Sentry upload.
+
+## R8 release follow-ups
+
+The current AGP 8.13 release build emits Kotlin metadata compatibility warnings
+while processing Kotlin 2.2.x dependencies. These warnings are intentionally not
+suppressed. Future maintenance should investigate a supported AGP/R8/Kotlin
+toolchain alignment before changing those versions.
+
+Native Sentry initialisation remains disabled pending an investigation that does
+not reintroduce the Android WebView tap-handling issue. A future Android GitHub
+Actions release workflow should build the production bundle and automate both
+Sentry ProGuard mapping and JavaScript source-map uploads. It must retain the
+exact mapping and source-map artifacts associated with each release/version
+code, using CI secrets rather than repository credentials.
+
+Before production release, complete physical-device regression testing for
+Capacitor plugins, payments, secure storage, deep links, PDF flows, Sentry
+behaviour, and 16 KB memory-page compatibility.
+
 ## Troubleshooting
 
 If Gradle fails with:
