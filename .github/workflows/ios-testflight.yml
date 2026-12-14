@@ -173,7 +173,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$GITHUB_RUN_NUMBER" -gt 0
+          # Keep GitHub's automatic run number as the build source, but fail
+          # safely if the workflow history has not reached the minimum build
+          # number required for this release.
+          IOS_MIN_BUILD_NUMBER=23
+          IOS_BUILD_NUMBER="$GITHUB_RUN_NUMBER"
+          test "$IOS_BUILD_NUMBER" -ge "$IOS_MIN_BUILD_NUMBER"
           BUILD_SETTINGS_OUTPUT="$(
             xcodebuild -showBuildSettings \
               -project ios/App/App.xcodeproj \
@@ -189,7 +194,7 @@ jobs:
           done <<< "$BUILD_SETTINGS_OUTPUT"
           test -n "$MARKETING_VERSION"
           printf 'iOS marketing version: %s\n' "$MARKETING_VERSION"
-          printf 'iOS build number: %s\n' "$GITHUB_RUN_NUMBER"
+          printf 'iOS build number: %s\n' "$IOS_BUILD_NUMBER"
 
           xcodebuild archive \
             -project ios/App/App.xcodeproj \
@@ -199,7 +204,7 @@ jobs:
             -archivePath "$RUNNER_TEMP/COP-Italy.xcarchive" \
             -clonedSourcePackagesDirPath "$RUNNER_TEMP/COP-SourcePackages" \
             -disableAutomaticPackageResolution \
-            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
+            CURRENT_PROJECT_VERSION="$IOS_BUILD_NUMBER"
 
       - name: Export App Store Connect IPA
         shell: bash
