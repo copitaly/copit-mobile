@@ -47,8 +47,16 @@ Current generated values:
 Before submission:
 
 1. Confirm `1.0.23` is the intended App Store version.
-2. Set a valid build number policy for `CURRENT_PROJECT_VERSION`.
-3. Ensure the build number is unique for every archive uploaded to App Store Connect.
+2. The committed iOS workflow uses the automatic GitHub Actions run number plus
+   an offset of `5`:
+   `IOS_BUILD_NUMBER = GITHUB_RUN_NUMBER + IOS_BUILD_NUMBER_OFFSET`.
+3. The offset is based on the verified release history: successful workflow run
+   `#16` uploaded build `16`; failed run `#17` did not archive or upload.
+4. The next workflow dispatch is expected to be run `#18`, producing iOS build
+   `23`. Later workflow runs produce `24`, `25`, and so on.
+5. Keep the offset unchanged for future releases unless App Store Connect
+   history requires a higher value. Never replace the calculated build number
+   with a fixed number or reuse a previously uploaded build.
 
 ## Deployment target
 

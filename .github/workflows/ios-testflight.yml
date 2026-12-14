@@ -173,12 +173,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Keep GitHub's automatic run number as the build source, but fail
-          # safely if the workflow history has not reached the minimum build
-          # number required for this release.
+          # Keep GitHub's automatic run number as the monotonic source, with a
+          # release offset because the existing TestFlight history reached
+          # build 16 while this release requires a minimum of 23.
           IOS_MIN_BUILD_NUMBER=23
-          IOS_BUILD_NUMBER="$GITHUB_RUN_NUMBER"
-          test "$IOS_BUILD_NUMBER" -ge "$IOS_MIN_BUILD_NUMBER"
+          IOS_BUILD_NUMBER_OFFSET=5
+          printf 'GitHub workflow run number: %s\n' "${GITHUB_RUN_NUMBER:-<unset>}"
+          printf 'iOS build-number offset: %s\n' "$IOS_BUILD_NUMBER_OFFSET"
+          if [[ ! "${GITHUB_RUN_NUMBER:-}" =~ ^[0-9]+$ ]]; then
+            echo "::error::GITHUB_RUN_NUMBER must be a positive integer; received '${GITHUB_RUN_NUMBER:-<unset>}'"
+            exit 1
+          fi
+          IOS_BUILD_NUMBER=$((GITHUB_RUN_NUMBER + IOS_BUILD_NUMBER_OFFSET))
           BUILD_SETTINGS_OUTPUT="$(
             xcodebuild -showBuildSettings \
               -project ios/App/App.xcodeproj \
@@ -192,9 +198,16 @@ jobs:
               break
             fi
           done <<< "$BUILD_SETTINGS_OUTPUT"
-          test -n "$MARKETING_VERSION"
+          if [[ -z "$MARKETING_VERSION" ]]; then
+            echo "::error::Unable to determine MARKETING_VERSION from the Release Xcode build settings."
+            exit 1
+          fi
           printf 'iOS marketing version: %s\n' "$MARKETING_VERSION"
-          printf 'iOS build number: %s\n' "$IOS_BUILD_NUMBER"
+          printf 'Calculated iOS build number: %s\n' "$IOS_BUILD_NUMBER"
+          if (( IOS_BUILD_NUMBER < IOS_MIN_BUILD_NUMBER )); then
+            echo "::error::Calculated iOS build number $IOS_BUILD_NUMBER is below the required minimum $IOS_MIN_BUILD_NUMBER (run $GITHUB_RUN_NUMBER + offset $IOS_BUILD_NUMBER_OFFSET)."
+            exit 1
+          fi
 
           xcodebuild archive \
             -project ios/App/App.xcodeproj \
