@@ -2,7 +2,6 @@ import { AfterViewInit, Component, CUSTOM_ELEMENTS_SCHEMA, OnDestroy, inject } f
 import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { Router } from '@angular/router';
-import { LocaleService } from '../../core/localization/locale.service';
 import { TranslatePipe } from '../../core/localization/translate.pipe';
 import { StartupSplashService } from '../../core/services/startup-splash.service';
 
@@ -22,17 +21,12 @@ export class SplashPage implements AfterViewInit, OnDestroy {
   showSupportingCopy = false;
 
   private readonly startupSplash = inject(StartupSplashService);
-  private readonly localeService = inject(LocaleService);
   private timer?: ReturnType<typeof setTimeout>;
   private loadingIndicatorTimer?: ReturnType<typeof setTimeout>;
   private supportingCopyTimer?: ReturnType<typeof setTimeout>;
   private navigationStarted = false;
 
   constructor(private readonly router: Router) {}
-
-  get title(): string {
-    return this.localeService.translate('app.name');
-  }
 
   ngAfterViewInit(): void {
     this.startupSplash.markBrandedSplashMounted();

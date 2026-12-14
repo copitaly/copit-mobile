@@ -12,14 +12,14 @@
     <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="android:background">@color/cop_splash_blue</item>
-        <item name="android:windowBackground">@color/cop_splash_blue</item>
+        <item name="android:background">@color/cop_splash_background</item>
+        <item name="android:windowBackground">@color/cop_splash_background</item>
     </style>
 
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:windowBackground">@drawable/cop_native_splash</item>
-        <item name="windowSplashScreenBackground">@color/cop_splash_blue</item>
+        <item name="windowSplashScreenBackground">@color/cop_splash_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/cop_splash_logo_inset</item>
         <item name="windowSplashScreenIconBackgroundColor">@color/cop_splash_icon_bg</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>

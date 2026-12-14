@@ -111,7 +111,7 @@ import { FeaturePageShellComponent } from '../../shared/feature-page-shell.compo
       }
 
       .info-page__logo {
-        width: clamp(84px, 22vw, 112px);
+        width: min(100%, 360px);
         height: auto;
       }
 
