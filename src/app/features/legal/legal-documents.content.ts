@@ -75,6 +75,7 @@ export const MOBILE_PRIVACY_POLICY_CONTENT: LegalDocumentContent = {
       heading: 'Payments and donation information',
       paragraphs: [
         'Payments are processed through integrated payment providers such as Stripe. COP Italy does not intend to store full card numbers in its application database. Donation-related records may include identifiers, status, references, and metadata required to reconcile payments, provide donor support, and meet accounting or legal obligations. Payment card details are processed securely by Stripe and are never stored on COP Italy servers.',
+        'When a payment requires 3D Secure authentication, Stripe may conditionally collect app-scoped Android identifiers and device information from the payment flow for payment authentication, fraud prevention, and payment security. This is distinct from COP Italy collecting an Android Advertising ID. Relevant payment-authentication information may be transferred by Stripe to payment networks and the issuing bank when needed to authenticate or assess the transaction. COP Italy does not control the data practices of those payment participants and does not receive full card numbers through the app.',
       ],
     },
     {
@@ -88,6 +89,7 @@ export const MOBILE_PRIVACY_POLICY_CONTENT: LegalDocumentContent = {
       paragraphs: [
         'COP Italy uses secure local storage on supported devices to keep authentication tokens and member account state available between app sessions. The platform also uses local or session-based storage for language preferences, temporary feature state, donation flow state, and Bible Study reading progress where those features are used.',
         'Locally stored data stays on the user device unless the relevant feature separately sends information to COP Italy or another service as part of the normal product flow.',
+        'Android ID (including an app-scoped Android identifier used by a payment provider during 3D Secure) is not the same as Android Advertising ID. Android Advertising ID is the resettable identifier intended for advertising use cases. The production app does not use Firebase Analytics and does not request the Android Advertising ID permission for advertising or analytics.',
       ],
     },
     {
@@ -101,7 +103,7 @@ export const MOBILE_PRIVACY_POLICY_CONTENT: LegalDocumentContent = {
       heading: 'Analytics and diagnostics',
       paragraphs: [
         'In the current production mobile configuration, Firebase Analytics is disabled and COP Italy does not rely on Firebase Analytics to collect production usage analytics for the mobile app.',
-        'COP Italy currently uses Sentry for crash reporting, error monitoring, and operational diagnostics. Diagnostic information may include app version, platform, route or feature context, HTTP request paths, response status, sanitized error payloads, and limited internal account context such as member identifiers, role, assigned scope counts, and language where needed for troubleshooting.',
+        'COP Italy currently uses Sentry for crash reporting, error monitoring, and operational diagnostics. Diagnostic information may include app version, platform, route or feature context, HTTP request paths, response status, sanitized error payloads, and limited internal account context such as member identifiers, role, assigned scope counts, and language where needed for troubleshooting. Sentry may therefore receive diagnostics and device/app information when production monitoring is enabled.',
         'COP Italy uses diagnostic information to maintain platform security, improve reliability, investigate issues, process donations, and provide user support. Diagnostic information is not used for advertising purposes.',
         'COP Italy\'s diagnostic sanitization is intended to exclude passwords, payment card data, authentication tokens, cookies, and similarly sensitive fields from Sentry payloads.',
       ],
